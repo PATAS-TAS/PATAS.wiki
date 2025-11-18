@@ -8,7 +8,7 @@
 
 PATAS is designed as a **high-precision spam pattern signal engine**, not as a standalone enforcement system.
 
-**Core Architecture**: PATAS Core is a **deterministic, rule-based engine** with no built-in ML or LLM dependencies. ML/LLM integration (if used) is optional and external, running inside Telegram's infrastructure.
+**Core Architecture**: PATAS Core is a **deterministic, rule-based engine**. ML/LLM integration (if used) is optional and external, running inside Telegram's infrastructure for pattern discovery.
 
 ### Core Principle
 
