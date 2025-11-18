@@ -9,11 +9,12 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 ## Quick Navigation
 
 ### Getting Started
+- [Quick Start Guide](Quick-Start) - Installation and basic usage
 - [Architecture](Architecture) - System architecture and design principles
 - [Code Overview](Code-Overview) - Code structure and navigation guide
 - [Configuration](Configuration) - Configuration reference and environment variables
-- [Quick Start Guide](Quick-Start) - Installation and basic usage
-- [Comparison and Positioning](Comparison-and-Positioning) - PATAS vs traditional approaches and market solutions
+- [Scaling & Cost Design](Scaling-and-Cost-Design) - How PATAS handles millions of logs efficiently
+- [Comparison and Positioning](Comparison-and-Positioning) - PATAS vs traditional approaches
 
 ### Core Concepts
 - [Safety Profiles](Safety-Profiles) - Conservative, Balanced, and Aggressive profiles
@@ -82,4 +83,4 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 
 ## Repository
 
-- **GitHub**: [PATAS-core](https://github.com/kiku-jw/PATAS-core)
+- **GitHub**: [kiku-jw/PATAS](https://github.com/kiku-jw/PATAS)
