@@ -16,6 +16,26 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 - [Scaling & Cost Design](Scaling-and-Cost-Design) - How PATAS handles millions of logs efficiently
 - [Comparison and Positioning](Comparison-and-Positioning) - PATAS vs traditional approaches
 
+### Two-Stage Processing & Scaling
+- [Scaling & Cost Design](Scaling-and-Cost-Design) ⭐ - One-pager on how PATAS scales efficiently
+- [Two-Stage Analysis](Two-Stage-Analysis) - Detailed analysis of the two-stage approach
+- [Two-Stage Tuning Guide](Two-Stage-Tuning-Guide) - Configuration and threshold tuning
+- [Pattern Mining Scaling](Pattern-Mining-Scaling) - Technical analysis of scaling pattern mining
+- [Threshold Tuning Results](Threshold-Tuning-Results) - Real-world tuning results
+
+### Production & Benchmarks
+- [Production Benchmark Analysis](Production-Benchmark-Analysis) - Detailed benchmark results
+- [Benchmark Report (Real Data)](Benchmark-Report-Real-Data) - Real Telegram data benchmark
+- [Benchmark Summary for Pitch](Benchmark-Summary-for-Pitch) - Concise metrics for presentations
+- [Final Production Report](Final-Production-Report) - Complete production readiness report
+
+### Implementation & Phases
+- [Phase 1 Complete](Phase-1-Complete) - Phase 1 improvements summary
+- [Phase 2 Complete](Phase-2-Complete) - Phase 2 implementation summary
+- [Two-Stage Implementation Summary](Two-Stage-Implementation-Summary) - Complete implementation overview
+- [Implementation Complete](Implementation-Complete) - Final implementation report
+- [Testing Report (Two-Stage)](Testing-Report-Two-Stage) - Comprehensive testing results
+
 ### Core Concepts
 - [Safety Profiles](Safety-Profiles) - Conservative, Balanced, and Aggressive profiles
 - [Architecture](Architecture) - System architecture and design principles
@@ -33,12 +53,6 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 - [LLM Usage](LLM-Usage) - LLM integration and privacy guarantees
 - [Security](Security) - Security considerations and best practices
 
-### Optional/Advanced Topics
-- See [Architecture](Architecture) and [Code Overview](Code-Overview) for advanced topics
-
-### Operations
-- See [Configuration](Configuration) and [Quick Start](Quick-Start) for deployment
-
 ---
 
 ## What is PATAS?
@@ -48,6 +62,7 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 **Key Characteristics:**
 - **Signal engine, not enforcement** - PATAS provides patterns and metrics that inform anti-spam decisions
 - **On-premise deployment** - Designed for deployment within your infrastructure
+- **Two-stage processing** - Fast scanning + deep analysis for 70-90% cost reduction
 - **Deterministic and rule-based** - Core engine is deterministic; ML/LLM is optional
 - **Safety-first design** - Multiple safety profiles with clear risk boundaries
 
@@ -56,7 +71,7 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 ## Core Workflow
 
 1. **Ingest** - Load historical message logs into PATAS
-2. **Discover** - Automatically identify recurring spam patterns
+2. **Discover** - Automatically identify recurring spam patterns (two-stage: fast scan + deep analysis)
 3. **Generate** - Create safe SQL rules from discovered patterns
 4. **Evaluate** - Test rules on historical data (shadow mode)
 5. **Promote** - Activate rules that meet safety thresholds
@@ -70,6 +85,11 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 - Start with [Architecture](Architecture) for high-level understanding
 - Review [Code Overview](Code-Overview) to understand codebase structure
 - See [Configuration](Configuration) for setup and tuning
+
+**Scaling and Performance:**
+- [Scaling & Cost Design](Scaling-and-Cost-Design) - How PATAS scales efficiently
+- [Two-Stage Analysis](Two-Stage-Analysis) - Two-stage processing deep dive
+- [Production Benchmark Analysis](Production-Benchmark-Analysis) - Real-world performance metrics
 
 **Telegram Integration:**
 - Start with [Engineering Notes for Telegram](Engineering-Notes-for-Telegram)
