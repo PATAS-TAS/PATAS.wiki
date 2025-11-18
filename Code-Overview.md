@@ -9,7 +9,7 @@ Quick reference guide for navigating the PATAS codebase.
 ## Directory Structure
 
 ```
-PATAS-core/
+PATAS/
 ├── app/                    # Main application code
 │   ├── api/               # HTTP API layer (FastAPI)
 │   ├── models.py          # SQLAlchemy domain models

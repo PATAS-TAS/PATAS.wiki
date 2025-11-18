@@ -70,7 +70,7 @@ SEMANTIC_MIN_CLUSTER_SIZE=3
 ## Pattern Mining
 
 ```bash
-PATTERN_MINING_CHUNK_SIZE=1000
+PATTERN_MINING_CHUNK_SIZE=10000
 ```
 
 Controls the chunk size for processing messages during pattern mining.

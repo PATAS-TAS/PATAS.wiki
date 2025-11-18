@@ -18,8 +18,8 @@ This guide will help you get PATAS up and running quickly.
 
 ```bash
 # Clone repository
-git clone https://github.com/kiku-jw/PATAS-core.git
-cd PATAS-core
+git clone https://github.com/kiku-jw/PATAS.git
+cd PATAS
 
 # Install dependencies
 poetry install
@@ -32,8 +32,8 @@ poetry shell
 
 ```bash
 # Clone repository
-git clone https://github.com/kiku-jw/PATAS-core.git
-cd PATAS-core
+git clone https://github.com/kiku-jw/PATAS.git
+cd PATAS
 
 # Install dependencies
 pip install -e .
@@ -131,7 +131,7 @@ This will:
 - Evaluate rules
 - Generate a report in the output directory
 
-See [Telegram Integration](Telegram-Integration) for detailed integration guide.
+See [Engineering Notes for Telegram](Engineering-Notes-for-Telegram) for detailed integration guide.
 
 ---
 
@@ -179,4 +179,4 @@ This validates all profiles against safety thresholds. **Do not deploy** if this
 
 ## Troubleshooting
 
-See [Troubleshooting](Troubleshooting) for common issues and solutions.
+See [Configuration](Configuration) and [Deployment](Deployment) for common issues and solutions.

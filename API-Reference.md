@@ -31,7 +31,7 @@ curl -H "Authorization: Bearer YOUR_API_KEY" \
 
 **GET** `/api/v1/health`
 
-Проверка статуса API.
+Check API status.
 
 **Response:**
 ```json
