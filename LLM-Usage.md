@@ -4,37 +4,6 @@
 
 ---
 
-## Using PATAS without any LLM (Recommended Default)
-
-**LLM is optional, not required for runtime.**
-
-PATAS Core can run **purely as a deterministic rule engine** without any LLM dependency:
-
-- ✅ **No LLM required** - PATAS Core works entirely without LLM
-- ✅ **Deterministic rule-based mining** - Pattern discovery uses rule-based methods (URL patterns, keyword patterns, signature patterns)
-- ✅ **No external API calls** - No OpenAI keys or external services needed
-- ✅ **This is the default** - PATAS Core ships with LLM disabled by default
-- ✅ **Recommended for first deployment** - Start with rule-based mining, add LLM later if needed
-
-**Default Configuration**:
-```yaml
-enable_llm: false
-llm_provider: none
-```
-
-**How it works without LLM**:
-1. Pattern mining uses deterministic rule-based extraction (URLs, keywords, signatures)
-2. SQL rules are generated from discovered patterns using templates
-3. All patterns go through the same evaluation pipeline (precision, recall, ham hit rate)
-4. Safety tiers and profiles work identically with or without LLM
-
-**If Telegram wants LLM later**:
-- LLM integration is **external** - Runs inside Telegram's infrastructure
-- LLM generates candidate patterns, then PATAS evaluates them
-- See [telegram_integration/docs/LLM_and_ML_integration_for_Telegram.md](telegram_integration/docs/LLM_and_ML_integration_for_Telegram.md) for integration guide
-
----
-
 ## LLM Role: Pattern Discovery, Not Classification (Optional / External)
 
 **Critical Point**: PATAS Core does **NOT require or ship with LLM**. LLM integration (if used) is optional and external, running inside Telegram's infrastructure.
@@ -43,9 +12,25 @@ llm_provider: none
 
 ### What LLMs Do
 
-1. **Pattern Discovery**: Analyze aggregated spam signals to identify semantic patterns
-2. **SQL Rule Generation**: Propose SQL rules that catch spam variations
-3. **Offline Only**: All LLM processing happens during pattern mining, not during message evaluation
+LLMs play a **crucial role** in significantly improving pattern analysis accuracy through deep semantic understanding:
+
+1. **Semantic Pattern Discovery**: LLMs analyze aggregated spam signals to identify semantic patterns that go beyond simple keyword matching. They understand context, meaning, and variations in spam messages.
+
+2. **Deep Semantic Analysis**: Unlike rule-based methods that only match exact keywords or URLs, LLMs understand:
+   - Semantic variations (e.g., "earn money" → "make cash" → "get income")
+   - Contextual patterns (e.g., recognizing commercial spam intent across different phrasings)
+   - Paraphrased content (e.g., LLM-generated spam variations)
+   - Cross-language patterns (understanding spam intent across languages)
+
+3. **Intelligent SQL Rule Generation**: LLMs don't just generate SQL queries—they:
+   - Understand the semantic meaning of discovered patterns
+   - Propose SQL rules that catch semantic variations, not just exact matches
+   - Generate rules that are both precise (low false positives) and comprehensive (catch variations)
+   - Consider context and intent when creating rules
+
+4. **Pattern Quality Assessment**: LLMs evaluate the quality and safety of discovered patterns before they become rules, identifying potential false positive risks.
+
+5. **Offline Only**: All LLM processing happens during pattern mining, not during message evaluation.
 
 ### What LLMs Do NOT Do
 
@@ -65,30 +50,49 @@ llm_provider: none
    ↓
 3. Send aggregated summary to LLM (NOT individual messages)
    ↓
-4. LLM generates pattern hypotheses + SQL rule suggestions
+4. LLM performs deep semantic analysis:
+   - Understands semantic patterns and variations
+   - Identifies contextual spam intent
+   - Generates pattern hypotheses with semantic understanding
+   - Proposes SQL rules that catch semantic variations
    ↓
-5. Offline evaluation: test SQL rules on historical data
+5. LLM Rule Validation (Optional):
+   - Validates rule adequacy before production
+   - Checks for potential false ban risks
+   - Assesses semantic correctness
    ↓
-6. Quality filtering: tier classification (SAFE_AUTO / REVIEW_ONLY / FEATURE_ONLY)
+6. Offline evaluation: test SQL rules on historical data
    ↓
-7. Safety profiles: Conservative / Balanced / Aggressive
+7. Quality filtering: tier classification (SAFE_AUTO / REVIEW_ONLY / FEATURE_ONLY)
    ↓
-8. Only then: rules can be used in production (with safety constraints)
+8. Safety profiles: Conservative / Balanced / Aggressive
+   ↓
+9. Only then: rules can be used in production (with safety constraints)
 ```
 
 ---
 
 ## Data Privacy & LLM
 
+### Sensitive Information Protection
+
+**Before sending data to LLM, PATAS encrypts sensitive information**:
+
+- **PII Redaction**: Personal Identifiable Information (emails, phone numbers, credit cards) is automatically redacted or masked before sending to LLM
+- **Data Encryption**: Sensitive data is encrypted using configurable encryption methods
+- **Minimal Data Exposure**: Only aggregated signals and anonymized examples are sent to LLM
+- **Configurable Privacy Levels**: Different privacy modes control what data is sent and how it's protected
+
 ### What Data LLM Sees
 
 **During Pattern Mining**:
 - **Aggregated signals only**: Top URLs, top keywords, sample spam messages (limited to 10 examples)
+- **Anonymized examples**: User identifiers removed, PII redacted
 - **NOT individual user messages** in real-time
 - **NOT full message history**
 - **NOT user identifiers** (sender IDs, user names, etc.)
 
-**Example of aggregated data sent to LLM**:
+**Example of aggregated data sent to LLM** (after encryption/redaction):
 ```json
 {
   "total_spam": 1000,
@@ -96,8 +100,8 @@ llm_provider: none
   "url_patterns": ["https://spam-site.com", "https://scam-link.net"],
   "keyword_patterns": ["earn money", "get rich", "work from home"],
   "spam_examples": [
-    {"text": "Earn money fast! Click here..."},
-    {"text": "Get rich quick! Join now..."}
+    {"text": "Earn money fast! Click here...", "pii_redacted": true},
+    {"text": "Get rich quick! Join now...", "pii_redacted": true}
   ]
 }
 ```
@@ -108,6 +112,7 @@ llm_provider: none
 2. **Configurable Provider**: LLM provider is configured by operator (internal endpoint or external)
 3. **No Hardcoded External Calls**: PATAS does not hardcode sending data to external services
 4. **Strict Privacy Mode**: Can disable external LLM providers entirely
+5. **Sensitive Data Encryption**: PII and sensitive information encrypted before LLM processing
 
 See `Privacy-and-Data-Protection` for details.
 
@@ -136,6 +141,7 @@ In **STRICT** privacy mode:
 - External LLM providers are disabled by default
 - Only internal/on-prem LLM endpoints are allowed
 - Message texts are not stored in logs
+- Sensitive information is encrypted before any processing
 
 See `Privacy-and-Data-Protection` for privacy mode details.
 
@@ -186,16 +192,25 @@ See `app/v2_sql_safety.py` for implementation.
 - ✅ Rules matching >80% of messages are rejected
 - ✅ Prevents over-broad rules from LLM
 
-### 3. LLM Quality Validation (Optional)
+### 3. LLM Rule Validation (Before Production)
 
-- ✅ Assesses false positive risks (low/medium/high)
-- ✅ Rejects high-risk rules before creation
-- ✅ Logs warnings for medium-risk rules
-- ✅ Token-efficient (~200-400 tokens per validation)
-- ✅ Uses same LLM client as pattern mining (no additional API key needed)
-- ✅ Graceful degradation (skips if LLM unavailable)
+**Before rules are deployed to production**, LLM can validate them for adequacy and false ban risks:
 
-**How it works**: After deterministic validation passes, an optional LLM validation step analyzes the SQL rule for semantic false positive risks. The validator uses a compact prompt focused on false positive scenarios, requiring minimal tokens. Rules flagged as "high risk" are rejected; "medium risk" rules are logged but allowed to proceed.
+- ✅ **Adequacy Check**: LLM validates that the rule correctly identifies the intended spam pattern
+- ✅ **False Ban Risk Assessment**: LLM analyzes whether the rule could lead to false bans of legitimate users
+- ✅ **Semantic Correctness**: LLM verifies that the rule's semantic understanding matches the pattern intent
+- ✅ **Edge Case Analysis**: LLM identifies potential edge cases where the rule might fail
+- ✅ **Token-efficient**: ~200-400 tokens per validation
+- ✅ **Graceful degradation**: Skips if LLM unavailable (rules still go through other validation layers)
+
+**How it works**: After deterministic validation passes, an optional LLM validation step analyzes the SQL rule for:
+- **Adequacy**: Does the rule correctly identify the spam pattern?
+- **False Ban Risks**: Could this rule accidentally ban legitimate users?
+- **Semantic Correctness**: Does the rule's logic match the semantic intent?
+
+Rules flagged as "high risk" for false bans are rejected; "medium risk" rules are logged but allowed to proceed with manual review.
+
+This validation step provides an additional safety layer before rules enter production, leveraging LLM's semantic understanding to catch potential issues that deterministic checks might miss.
 
 See `SQL_LLM_VALIDATION.md` for detailed documentation.
 
@@ -225,7 +240,7 @@ See `SQL_LLM_VALIDATION.md` for detailed documentation.
 
 **What PATAS uses instead**:
 - **Rule-based pattern matching**: Explicit SQL rules that are interpretable
-- **LLM for pattern discovery**: LLM helps discover patterns, but rules are explicit and auditable
+- **LLM for pattern discovery**: LLM helps discover patterns with deep semantic understanding, but rules are explicit and auditable
 - **Statistical evaluation**: Rules are evaluated on historical data with clear metrics
 
 ---
@@ -240,7 +255,7 @@ See `SQL_LLM_VALIDATION.md` for detailed documentation.
 
 ### Mitigations
 
-1. **Multi-layer validation**: SQL safety → Coverage check → Offline evaluation → Tier classification
+1. **Multi-layer validation**: SQL safety → Coverage check → LLM rule validation → Offline evaluation → Tier classification
 2. **Human review**: REVIEW_ONLY and FEATURE_ONLY tiers require manual review
 3. **Safety profiles**: Conservative profile only includes SAFE_AUTO rules
 4. **Rollback capability**: Rules can be deprecated if quality degrades
@@ -251,10 +266,13 @@ See `SQL_LLM_VALIDATION.md` for detailed documentation.
 
 **LLM Role in PATAS**:
 - ✅ **Offline pattern discovery** (not online classification)
+- ✅ **Deep semantic analysis** (understands context, meaning, variations)
+- ✅ **Significantly improves accuracy** (catches semantic variations that rule-based methods miss)
 - ✅ **Hypothesis generation** (not final decisions)
-- ✅ **Aggregated data only** (not individual messages)
+- ✅ **Aggregated data only** (not individual messages, with PII encryption/redaction)
 - ✅ **Configurable provider** (internal or external, operator's choice)
-- ✅ **Multi-layer validation** (safety checks, evaluation, tiering)
+- ✅ **Multi-layer validation** (safety checks, LLM rule validation, evaluation, tiering)
+- ✅ **Rule validation before production** (adequacy and false ban risk assessment)
 
 **LLM Does NOT**:
 - ❌ Classify messages in real-time
@@ -262,13 +280,14 @@ See `SQL_LLM_VALIDATION.md` for detailed documentation.
 - ❌ Process individual user messages online
 - ❌ Send data to external services by default
 
-**Privacy**:
+**Privacy & Security**:
 - ✅ On-prem deployment by default
 - ✅ LLM provider configurable by operator
 - ✅ Strict privacy mode available
 - ✅ No hardcoded external calls
+- ✅ Sensitive information encrypted before LLM processing
+- ✅ PII redaction and anonymization
 
 ---
 
-**Last Updated**: 2025-01-15
-
+**Last Updated**: 2025-11-18
