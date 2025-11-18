@@ -849,7 +849,7 @@ LOG_LEVEL=DEBUG uvicorn app.api.main:app ...
 
 ### Getting Help
 
-1. Check [Troubleshooting](Troubleshooting) wiki page
+1. Check [Configuration](Configuration) and [Deployment](Deployment) wiki pages
 2. Review application logs
 3. Check database state
 4. Verify configuration
@@ -875,7 +875,7 @@ LOG_LEVEL=DEBUG uvicorn app.api.main:app ...
 - Review [Configuration](Configuration) for advanced settings
 - See [Safety Profiles](Safety-Profiles) for production safety guidelines
 - Check [API Reference](API-Reference) for API integration
-- Read [Observability](Observability) for monitoring setup
+- See [Configuration](Configuration) for monitoring settings
 
 ---
 
