@@ -4,7 +4,7 @@ This roadmap outlines future enhancements and improvements for PATAS, organized 
 
 ---
 
-## Phase 3: Advanced Filtering & Preprocessing (Q2 2025)
+## Phase 3: Advanced Filtering & Preprocessing (Q2 2026)
 
 ### TF-IDF Integration
 **Goal:** Improve pattern filtering and keyword extraction using TF-IDF (Term Frequency-Inverse Document Frequency).
@@ -50,7 +50,7 @@ This roadmap outlines future enhancements and improvements for PATAS, organized 
 
 ---
 
-## Phase 4: Incremental Learning & Adaptation (Q3 2025)
+## Phase 4: Incremental Learning & Adaptation (Q3 2026)
 
 ### Incremental Learning System
 **Goal:** Enable PATAS to learn and adapt from new spam patterns without full retraining.
@@ -97,7 +97,7 @@ This roadmap outlines future enhancements and improvements for PATAS, organized 
 
 ---
 
-## Phase 5: Transmodal Analysis (Q4 2025)
+## Phase 5: Transmodal Analysis (Q4 2026)
 
 ### Multi-Media Pattern Analysis
 **Goal:** Extend PATAS beyond text to analyze images, videos, and other media types.
@@ -145,7 +145,7 @@ This roadmap outlines future enhancements and improvements for PATAS, organized 
 
 ---
 
-## Phase 6: Performance & Scale (Q1 2026)
+## Phase 6: Performance & Scale (Q1 2027)
 
 ### Distributed Processing
 **Goal:** Scale PATAS to handle billions of messages across multiple nodes.
@@ -191,7 +191,7 @@ This roadmap outlines future enhancements and improvements for PATAS, organized 
 
 ---
 
-## Phase 7: Advanced Analytics & Intelligence (Q2 2026)
+## Phase 7: Advanced Analytics & Intelligence (Q2 2027)
 
 ### Spam Campaign Analysis
 **Goal:** Identify and analyze entire spam campaigns, not just individual patterns.
@@ -237,7 +237,7 @@ This roadmap outlines future enhancements and improvements for PATAS, organized 
 
 ---
 
-## Phase 8: Enterprise Features (Q3 2026)
+## Phase 8: Enterprise Features (Q3 2027)
 
 ### Multi-Tenant Support
 **Goal:** Support multiple organizations/teams using the same PATAS instance.
@@ -327,5 +327,5 @@ This roadmap outlines future enhancements and improvements for PATAS, organized 
 
 ---
 
-*Last updated: 2025-01-XX*
+*Last updated: 2026-01-XX*
 
