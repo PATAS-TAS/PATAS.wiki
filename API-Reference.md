@@ -372,7 +372,7 @@ interface Rule {
 
 ## Examples
 
-См. [API Quickstart](./API_QUICKSTART.md) для примеров использования.
+See [API Quickstart](API-Quickstart) for usage examples.
 
 ---
 
