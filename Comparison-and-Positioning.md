@@ -22,19 +22,23 @@ This document provides a detailed comparison of PATAS with traditional approache
 
 | Aspect | Classic LLM Filter | PATAS |
 |--------|-------------------|-------|
-| **Pattern Discovery** | LLM analyzes individual messages | Automatic clustering of similar messages |
-| **Rule Generation** | LLM suggests rules (may be inconsistent) | Deterministic SQL/regex generation |
-| **Cost** | Per-message API calls (expensive at scale) | One-time pattern discovery, then rule-based |
+| **LLM Usage** | Real-time per-message classification (online) | Pattern discovery from aggregated data (offline) |
+| **Pattern Discovery** | LLM analyzes individual messages in real-time | Automatic clustering + LLM analyzes aggregated patterns |
+| **Rule Generation** | LLM suggests rules per message (may be inconsistent) | LLM discovers patterns, then deterministic SQL/regex generation |
+| **Cost** | Per-message API calls (expensive at scale) | One-time pattern discovery on aggregated data, then rule-based |
 | **Latency** | API call per message (100-500ms) | Rule evaluation (1-10ms) |
-| **Transparency** | LLM reasoning may be opaque | Transparent SQL rules |
-| **Consistency** | LLM may give different answers | Deterministic rule matching |
-| **Privacy** | Messages sent to external API | All processing on-premise |
+| **Transparency** | LLM reasoning may be opaque | Transparent SQL rules (LLM used for discovery, not classification) |
+| **Consistency** | LLM may give different answers for similar messages | Deterministic rule matching (LLM discovers patterns once) |
+| **Privacy** | Messages sent to external API in real-time | Aggregated data only, encrypted/PII-redacted, on-premise option |
+| **Data Volume** | Processes each message individually | Processes aggregated patterns, scales to millions |
+
+**Key Difference**: Classic LLM Filters use LLM for **real-time classification** of individual messages. PATAS uses LLM for **offline pattern discovery** from aggregated data, then uses deterministic rules for real-time evaluation.
 
 ### PATAS vs Manual Rule Writing
 
 | Aspect | Manual Rule Writing | PATAS |
 |--------|---------------------|-------|
-| **Discovery** | Human analysts identify patterns | Automatic discovery from data |
+| **Discovery** | Human analysts identify patterns | Automatic discovery from data (with LLM semantic understanding) |
 | **Coverage** | Limited by analyst time/expertise | Discovers patterns at scale |
 | **Maintenance** | Manual updates when spam evolves | Automatic re-discovery |
 | **Metrics** | Often no per-rule metrics | Built-in precision/recall/coverage |
@@ -49,7 +53,7 @@ This document provides a detailed comparison of PATAS with traditional approache
 
 | Feature | Sardine | Abnormal | Feedzai | Stream | **PATAS** |
 |---------|---------|----------|---------|--------|-----------|
-| **Auto pattern discovery** | ❌ | ✅ (LLM) | ❌ | ❌ | ✅ (data-driven) |
+| **Auto pattern discovery** | ❌ | ✅ (LLM) | ❌ | ❌ | ✅ (data-driven + LLM) |
 | **Transparent rules** | ✅ | ~ | ✅ | ✅ | ✅ |
 | **Per-rule metrics** | ✅ | ❌ | ~ | ❌ | ✅ |
 | **Safety profiles** | ❌ | ❌ | ❌ | ❌ | ✅ |
@@ -112,7 +116,7 @@ PATAS is ideal when you need:
 
 PATAS may not be ideal if:
 
-- You need real-time per-message LLM analysis (use LLM filters)
+- You need real-time per-message LLM analysis (use LLM filters for real-time classification)
 - You prefer black-box ML models (use traditional ML classifiers)
 - You only need simple keyword blocking (use basic regex rules)
 - You require a SaaS-only solution (PATAS is on-premise-first)
@@ -123,13 +127,13 @@ PATAS may not be ideal if:
 
 PATAS is designed to **complement**, not replace, existing anti-spam systems:
 
-- **Use PATAS** for pattern discovery and rule generation
-- **Use your existing ML/LLM** for real-time classification
+- **Use PATAS** for pattern discovery and rule generation (offline analysis)
+- **Use your existing ML/LLM** for real-time classification if needed
 - **Combine signals** from both systems for final decisions
 - **Use PATAS metrics** to validate and improve your ML models
 
-This hybrid approach gives you the best of both worlds: automatic discovery (PATAS) + real-time classification (ML/LLM).
+This hybrid approach gives you the best of both worlds: automatic discovery with semantic understanding (PATAS) + real-time classification (ML/LLM filters).
 
 ---
 
-**Last Updated**: 2025-01-15
+**Last Updated**: 2025-11-18
