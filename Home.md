@@ -21,6 +21,7 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 - [Safety Profiles](Safety-Profiles) - Conservative, Balanced, and Aggressive profiles
 - [LLM Usage](LLM-Usage) - LLM integration and privacy guarantees
 - [PATAS LLM Roadmap](PATAS-LLM-Roadmap) - Long-term LLM strategy and potential in-house model
+- [PATAS LLM Preparation Notes](PATAS-LLM-Preparation-Notes) - Phase 0 implementation details
 
 ### Telegram Integration
 - [Engineering Notes for Telegram](Engineering-Notes-for-Telegram) - Technical overview for Telegram engineers
@@ -33,9 +34,11 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 ### Safety and Privacy
 - [Privacy and Data Protection](Privacy-and-Data-Protection) - Privacy modes and data handling
 - [Security](Security) - Security considerations and best practices
+- [Security Audit Checklist](Security-Audit-Checklist) - Comprehensive security checklist
 
 ### Operations
 - [Deployment](Deployment) - Production deployment guide
+- [Load Testing Guide](Load-Testing-Guide) - Load testing tools and procedures
 
 ---
 
