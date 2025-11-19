@@ -227,4 +227,17 @@ See `SQL_LLM_VALIDATION.md` for detailed documentation.
 
 ---
 
+## Long-Term LLM Strategy
+
+For information about the long-term direction for LLM integration in PATAS, including the potential development of a domain-specific PATAS-LLM for on-premise deployment, see the [PATAS LLM Roadmap](PATAS-LLM-Roadmap).
+
+The roadmap describes:
+- Why PATAS is currently LLM-agnostic and works with external providers
+- Design constraints for a future in-house model (on-premise friendly, domain-specific, dense architecture)
+- Phased training strategy (evaluation harness → dataset curation → pre-training → fine-tuning → RL/DPO → productization)
+- Evaluation-first mindset and metrics
+- Tokenization considerations for abuse/spam detection
+
+---
+
 **Last Updated**: 2025-11-18
