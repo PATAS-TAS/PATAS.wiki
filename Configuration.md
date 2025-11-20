@@ -40,15 +40,19 @@ AGGRESSIVENESS_PROFILE=balanced  # conservative, balanced, aggressive
 ### Pattern Discovery
 
 ```bash
-LLM_PROVIDER=openai  # openai, none, disabled
+LLM_PROVIDER=openai  # openai, local, none, disabled
 LLM_MODEL=gpt-4o-mini
-OPENAI_API_KEY=your-key-here
+LLM_BASE_URL=  # For local: http://localhost:8000/v1
+LLM_API_KEY=your-key-here  # Required for OpenAI, optional for local
+LLM_TIMEOUT_SECONDS=30.0
 ```
 
 **Notes:**
 - LLM is used only for offline pattern discovery
 - Not used for real-time classification
 - Can be disabled (`LLM_PROVIDER=none`)
+- For on-premise deployments, use `LLM_PROVIDER=local` with `LLM_BASE_URL`
+- See [Local Model Integration](Local-Model-Integration) for details
 
 ### Semantic Mining
 
@@ -56,6 +60,9 @@ OPENAI_API_KEY=your-key-here
 ENABLE_SEMANTIC_MINING=true
 EMBEDDING_PROVIDER=openai  # openai, local, none
 EMBEDDING_MODEL=text-embedding-3-small
+EMBEDDING_BASE_URL=  # For local: http://localhost:8080/v1
+EMBEDDING_API_KEY=  # Required for OpenAI, optional for local
+EMBEDDING_TIMEOUT_SECONDS=30.0
 SEMANTIC_SIMILARITY_THRESHOLD=0.75
 SEMANTIC_MIN_CLUSTER_SIZE=3
 ```
@@ -64,6 +71,8 @@ SEMANTIC_MIN_CLUSTER_SIZE=3
 - Semantic mining is enabled by default
 - Uses embedding engine for clustering similar messages
 - Requires `OPENAI_API_KEY` if `EMBEDDING_PROVIDER=openai`
+- For on-premise deployments, use `EMBEDDING_PROVIDER=local` with `EMBEDDING_BASE_URL`
+- See [Local Model Integration](Local-Model-Integration) for details
 
 ---
 
@@ -155,3 +164,4 @@ LOG_RETENTION_DAYS=30
 - [Architecture](Architecture) - System architecture
 - [Privacy and Data Protection](Privacy-and-Data-Protection) - Privacy modes
 - [LLM Usage](LLM-Usage) - LLM configuration details
+- [Local Model Integration](Local-Model-Integration) - On-premise model deployment guide
