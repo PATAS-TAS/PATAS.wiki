@@ -21,7 +21,9 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 
 ### Core Concepts
 - [Safety Profiles](Safety-Profiles) - Conservative, Balanced, and Aggressive profiles
+- [Custom Profiles](Custom-Profiles) - Define custom aggressiveness profiles
 - [LLM Usage](LLM-Usage) - LLM integration and privacy guarantees
+- [Threshold Calibration Guide](Threshold-Calibration-Guide) - How to calibrate thresholds for your use case
 
 ### Integration & Safety
 - [Engineering Notes](Engineering-Notes) - Technical overview for engineering teams
@@ -38,8 +40,14 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 - [Security Audit Checklist](Security-Audit-Checklist) - Comprehensive security checklist
 
 ### Operations
-- [Deployment](Deployment) - Production deployment guide
+- [Production Deployment Guide](Production-Deployment-Guide) - Production deployment and maintenance
+- [Scaling Guide](Scaling-Guide) - Horizontal scaling strategies
+- [Distributed Locks](Distributed-Locks) - Multi-instance coordination
+- [Checkpointing](Checkpointing) - Resume pattern mining from checkpoints
+- [Performance Guide](Performance-Guide) - Performance benchmarks and optimization
 - [Load Testing Guide](Load-Testing-Guide) - Load testing tools and procedures
+- [Monitoring](Monitoring) - Monitoring setup and Grafana dashboards
+- [Alerting](Alerting) - Alert rules and AlertManager configuration
 
 ---
 
@@ -76,6 +84,9 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 
 **Scaling and Performance:**
 - [Scaling & Cost Design](Scaling-and-Cost-Design) - How PATAS scales efficiently
+- [Scaling Guide](Scaling-Guide) - Horizontal scaling strategies
+- [Distributed Locks](Distributed-Locks) - Multi-instance coordination
+- [Checkpointing](Checkpointing) - Resume long-running operations
 
 **Integration & Safety:**
 - Start with [Engineering Notes](Engineering-Notes)
@@ -84,7 +95,8 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 **API and Operations:**
 - Review [API Reference](API-Reference) for integration
 - See [Configuration](Configuration) and [Quick Start](Quick-Start) for deployment
-- See [Deployment](Deployment) for production setup
+- See [Production Deployment Guide](Production-Deployment-Guide) for production setup
+- See [Monitoring](Monitoring) and [Alerting](Alerting) for observability
 
 ---
 
