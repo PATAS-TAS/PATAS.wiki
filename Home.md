@@ -33,6 +33,7 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 2. **[Architecture](Architecture)** - Understand system design and components
 3. **[API Quickstart](API-Quickstart)** - Quick start guide for API integration
 4. **[FAQ](FAQ)** - Frequently asked questions
+5. **[Product PRD](Product-PRD)** - Complete Product Requirements Document
 
 ---
 
