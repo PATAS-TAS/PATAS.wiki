@@ -13,9 +13,11 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 - [Architecture](Architecture) - System architecture and design principles
 - [Code Overview](Code-Overview) - Code structure and navigation guide
 - [Configuration](Configuration) - Configuration reference and environment variables
+- [Configuration Examples](Configuration-Examples) - Example configurations for different deployment scenarios
 - [Scaling & Cost Design](Scaling-and-Cost-Design) - How PATAS handles millions of logs efficiently
 - [Comparison and Positioning](Comparison-and-Positioning) - PATAS vs traditional approaches
 - [Roadmap](Roadmap) - Development roadmap and future enhancements
+- [Migration Guide](Migration-Guide) - Database migration instructions
 
 ### Core Concepts
 - [Safety Profiles](Safety-Profiles) - Conservative, Balanced, and Aggressive profiles
