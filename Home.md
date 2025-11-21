@@ -46,7 +46,6 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 - [Checkpointing](Checkpointing) - Resume pattern mining from checkpoints
 - [Performance Guide](Performance-Guide) - Performance benchmarks and optimization
 - [Load Testing Guide](Load-Testing-Guide) - Load testing tools and procedures
-- [Monitoring](Monitoring) - Monitoring setup and Grafana dashboards
 - [Alerting](Alerting) - Alert rules and AlertManager configuration
 
 ---
@@ -96,7 +95,7 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 - Review [API Reference](API-Reference) for integration
 - See [Configuration](Configuration) and [Quick Start](Quick-Start) for deployment
 - See [Production Deployment Guide](Production-Deployment-Guide) for production setup
-- See [Monitoring](Monitoring) and [Alerting](Alerting) for observability
+- See [Alerting](Alerting) for observability
 
 ---
 
