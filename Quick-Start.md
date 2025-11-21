@@ -74,8 +74,8 @@ See [Configuration](Configuration) for complete configuration options.
 Load messages from logs or CSV:
 
 ```bash
-# From Telegram logs (example)
-patas ingest-logs --source=telegram --since-days=7
+# From your platform logs (example)
+patas ingest-logs --source=your platform --since-days=7
 
 # From CSV file
 patas ingest-logs --source=csv --input=spam_logs.csv
@@ -117,21 +117,21 @@ This promotes rules that meet safety thresholds based on your aggressiveness pro
 
 ---
 
-## Telegram Integration
+## your platform Integration
 
 ### Run PoC (Proof of Concept)
 
 ```bash
-patas-tg poc --input=examples/sample_telegram_logs.jsonl --out=./report
+patas-tg poc --input=examples/sample_your platform_logs.jsonl --out=./report
 ```
 
 This will:
-- Load Telegram log format
+- Load your platform log format
 - Run pattern mining
 - Evaluate rules
 - Generate a report in the output directory
 
-See [Engineering Notes for Telegram](Engineering-Notes-for-Telegram) for detailed integration guide.
+See [Engineering Notes for integration](Engineering-Notes-for-your platform) for detailed integration guide.
 
 ---
 
@@ -172,7 +172,7 @@ This validates all profiles against safety thresholds. **Do not deploy** if this
 
 - Read [Architecture](Architecture) to understand system design
 - Review [Configuration](Configuration) for advanced settings
-- See [Telegram Safety Guide](Telegram-Safety-Guide) for production deployment
+- See [your platform Safety Guide](your platform-Safety-Guide) for production deployment
 - Check [API Reference](API-Reference) for API integration
 
 ---

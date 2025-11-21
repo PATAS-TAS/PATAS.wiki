@@ -8,7 +8,7 @@
 
 PATAS is designed for **on-premises deployment** by default:
 
-- ✅ Runs on Telegram's infrastructure
+- ✅ Runs on your infrastructure
 - ✅ No telemetry or external calls unless explicitly configured
 - ✅ All data stays within your infrastructure
 - ✅ LLM provider is configurable (internal endpoint or external, operator's choice)
@@ -252,7 +252,7 @@ Safety Evaluation
 - ✅ User identifiers can be hashed/dropped
 - ✅ Message texts can be hashed/truncated in STRICT mode
 
-**For Telegram**:
+**for integration**:
 - PATAS runs on your infrastructure
 - You control all external endpoints
 - STRICT mode available for production

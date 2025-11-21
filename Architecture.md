@@ -175,7 +175,7 @@ See [LLM Usage](LLM-Usage) for detailed documentation.
 1. Load `shadow` rules with recent evaluations
 2. Check metrics against safety profile thresholds
 3. Promote to `active` if thresholds met
-4. Export to external system (Telegram, etc.)
+4. Export to external system (your platform, etc.)
 5. Deprecate `active` rules if metrics degrade
 
 ### Rule Backend (`v2_rule_backend.py`)
@@ -187,7 +187,7 @@ See [LLM Usage](LLM-Usage) for detailed documentation.
 - `SqlRuleBackend` - Export as SQL
 - `RolRuleBackend` - Export as ROL (Rule Object Language)
 
-**Usage**: Implement `RuleBackend` for your system (e.g., Telegram rule engine).
+**Usage**: Implement `RuleBackend` for your system (e.g., your platform rule engine).
 
 ---
 
@@ -240,7 +240,7 @@ Active Rules
     ↓
 Export via RuleBackend
     ↓
-External System (Telegram, etc.)
+External System (your platform, etc.)
     ↓
 Monitor Performance
     ↓
@@ -340,6 +340,6 @@ The CLI (`app/cli.py`) provides command-line access to Core services:
 
 - [Code Overview](Code-Overview) - Detailed code structure
 - [Configuration](Configuration) - Configuration options
-- [Engineering Notes for Telegram](Engineering-Notes-for-Telegram) - Telegram-specific guidance
+- [Engineering Notes for integration](Engineering-Notes-for-your platform) - your platform-specific guidance
 - [Safety Profiles](Safety-Profiles) - Safety profile details
 

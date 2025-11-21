@@ -1,6 +1,6 @@
-# PATAS Safety & Enforcement Guide for Telegram
+# PATAS Safety & Enforcement Guide
 
-**Purpose**: This document explains how PATAS should be integrated into Telegram's spam detection infrastructure, with clear safety boundaries and enforcement recommendations.
+**Purpose**: This document explains how PATAS should be integrated into spam detection infrastructure, with clear safety boundaries and enforcement recommendations.
 
 ---
 
@@ -8,11 +8,11 @@
 
 PATAS is designed as a **high-precision spam pattern signal engine**, not as a standalone enforcement system.
 
-**Core Architecture**: PATAS Core is a **deterministic, rule-based engine**. ML/LLM integration (if used) is optional and external, running inside Telegram's infrastructure for pattern discovery.
+**Core Architecture**: PATAS Core is a **deterministic, rule-based engine**. ML/LLM integration (if used) is optional and external, running inside your infrastructure for pattern discovery.
 
 ### Core Principle
 
-**PATAS provides signals and patterns. Telegram controls enforcement decisions.**
+**PATAS provides signals and patterns. You control enforcement decisions.**
 
 We strongly recommend:
 
@@ -61,7 +61,7 @@ Keep **permanent or high-impact enforcement** (account bans, global blocks, long
 - ✅ Behavioral patterns
 - ✅ **PATAS signals as just one of the inputs**
 
-**We do NOT recommend** wiring PATAS patterns directly into irreversible enforcement without combining them with Telegram's internal signals and policies.
+**We do NOT recommend** wiring PATAS patterns directly into irreversible enforcement without combining them with your internal signals and policies.
 
 ---
 
@@ -123,7 +123,7 @@ This command:
 ### 2. Gradually Add Balanced Profile
 
 - Use Balanced profile patterns as **signals only**
-- Combine with existing Telegram risk-scoring systems
+- Combine with existing risk-scoring systems
 - Do NOT use Balanced patterns for auto-ban
 
 ### 3. Use Aggressive Profile for Research
@@ -171,18 +171,18 @@ If safety thresholds are violated:
 
 ## Summary
 
-**TL;DR for Telegram Engineers**:
+**TL;DR for Engineers**:
 
 - ✅ Use **Conservative** profile for low-impact auto actions (labeling, hiding, throttling)
 - ⚠️ Use **Balanced** profile as signals only (NOT for auto-ban)
 - ❌ Use **Aggressive** profile for research only (NOT for production)
-- 🔒 Keep permanent enforcement (bans, blocks) in Telegram's existing systems
+- 🔒 Keep permanent enforcement (bans, blocks) in your existing systems
 - ✅ Always run `patas safety-eval` before deployment
 - 📊 Monitor ham hit rates and user complaints continuously
 
-**PATAS provides the "brain" for pattern detection. Telegram controls the "trigger" for enforcement.**
+**PATAS provides the "brain" for pattern detection. You control the "trigger" for enforcement.**
 
 ---
 
-**Last Updated**: 2025-11-18
+**Last Updated**: 2025-11-21
 

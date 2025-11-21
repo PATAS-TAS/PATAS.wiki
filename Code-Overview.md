@@ -17,9 +17,9 @@ PATAS/
 │   ├── v2_*.py           # Core v2 services
 │   ├── config.py         # Configuration
 │   └── cli.py            # Command-line interface
-├── telegram_integration/  # Telegram-specific integration layer
-│   ├── adapters.py       # Telegram message adapters
-│   ├── backends.py        # Telegram rule backends
+├── integration/  # Platform-specific integration layer
+│   ├── adapters.py       # Message adapters
+│   ├── backends.py        # Rule backends
 │   └── cli.py            # PoC CLI
 ├── tests/                 # Test suite
 ├── legacy/               # Legacy v1 components (reference only)
@@ -114,7 +114,7 @@ PATAS/
 - `patas promote-rules` - Promotion/rollback
 - `patas safety-eval` - Run safety evaluation
 - `patas explain-rule` - Explain a single rule
-- `patas demo-tg` - Run Telegram demo
+- `patas demo-tg` - Run your platform demo
 
 ---
 

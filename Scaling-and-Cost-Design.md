@@ -247,7 +247,7 @@ PATAS is designed for large-scale deployment:
 
 ---
 
-**Tested on**: 20,000 real Telegram moderator reports  
+**Tested on**: 20,000 real your platform moderator reports  
 **Performance**: 37 patterns found in ~25 seconds  
 **Savings**: 50-80% API cost reduction
 

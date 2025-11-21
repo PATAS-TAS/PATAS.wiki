@@ -370,7 +370,7 @@ scrape_configs:
 **Using provided stress test script:**
 ```bash
 poetry run python scripts/stress_test_production.py \
-  --dataset data/production_telegram_logs.jsonl \
+  --dataset data/production_your platform_logs.jsonl \
   --embedding-provider none \
   --llm-provider none
 ```

@@ -25,9 +25,9 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 - [PATAS LLM Roadmap](PATAS-LLM-Roadmap) - Long-term LLM strategy and potential in-house model
 - [PATAS LLM Preparation Notes](PATAS-LLM-Preparation-Notes) - Phase 0 implementation details
 
-### Telegram Integration
-- [Engineering Notes for Telegram](Engineering-Notes-for-Telegram) - Technical overview for Telegram engineers
-- [Telegram Safety Guide](Telegram-Safety-Guide) - Safety profiles and enforcement model
+### Integration & Safety
+- [Engineering Notes](Engineering-Notes) - Technical overview for engineering teams
+- [Safety Guide](Safety-Guide) - Safety profiles and enforcement model
 
 ### API Documentation
 - [API Reference](API-Reference) - Complete API endpoint documentation
@@ -79,9 +79,9 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 **Scaling and Performance:**
 - [Scaling & Cost Design](Scaling-and-Cost-Design) - How PATAS scales efficiently
 
-**Telegram Integration:**
-- Start with [Engineering Notes for Telegram](Engineering-Notes-for-Telegram)
-- Review [Telegram Safety Guide](Telegram-Safety-Guide)
+**Integration & Safety:**
+- Start with [Engineering Notes](Engineering-Notes)
+- Review [Safety Guide](Safety-Guide)
 
 **API and Operations:**
 - Review [API Reference](API-Reference) for integration
