@@ -47,6 +47,7 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 - [Performance Guide](Performance-Guide) - Performance benchmarks and optimization
 - [Load Testing Guide](Load-Testing-Guide) - Load testing tools and procedures
 - [Alerting](Alerting) - Alert rules and AlertManager configuration
+- [Monitoring Setup](Monitoring-Setup) - Grafana and Prometheus setup guide
 
 ---
 
