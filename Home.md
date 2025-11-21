@@ -47,8 +47,8 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 
 ### API & Integration
 
-- **[API Reference](API-Reference)** - Complete API endpoint documentation
-- **[API Enhancements v2.1](API-Enhancements-v2.1)** - New API features: filtering, explanations, risk assessment
+- **[API Reference](API-Reference)** - Complete API endpoint documentation (includes filtering, explanations, risk assessment)
+- **[API Quickstart](API-Quickstart)** - Quick start guide for API integration
 - **[Engineering Notes](Engineering-Notes)** - Technical overview for engineering teams
 - **[Code Overview](Code-Overview)** - Code structure and navigation guide
 
