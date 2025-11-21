@@ -44,6 +44,14 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 - **[Custom Profiles](Custom-Profiles)** - Define custom aggressiveness profiles with specific thresholds
 - **[LLM Usage](LLM-Usage)** - LLM integration and privacy guarantees
 - **[Threshold Calibration Guide](Threshold-Calibration-Guide)** - How to calibrate thresholds for your use case
+- **[Incremental Mining](Incremental-Mining)** - Process only new messages for faster, cheaper operations
+
+### Performance & Deployment
+
+- **[Performance and Cost](Performance)** - Real-world metrics, throughput, and cost estimates
+- **[On-Premise Deployment](On-Premise-Deployment)** - Local LLM/embedding models, air-gapped deployment
+- **[Scaling & Cost Design](Scaling-and-Cost-Design)** - How PATAS handles millions of logs efficiently
+- **[Scaling Guide](Scaling-Guide)** - Horizontal scaling strategies
 
 ### API & Integration
 
@@ -61,6 +69,8 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 
 ### Scaling & Performance
 
+- **[Performance and Cost](Performance)** - Real-world metrics, throughput, and cost estimates
+- **[Horizontal Scaling](Horizontal-Scaling)** - Scaling to 10M+ messages with multiple instances
 - **[Scaling & Cost Design](Scaling-and-Cost-Design)** - How PATAS handles millions of logs efficiently
 - **[Scaling Guide](Scaling-Guide)** - Horizontal scaling strategies
 - **[Distributed Locks](Distributed-Locks)** - Multi-instance coordination
@@ -80,13 +90,13 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 - **[Security Audit Checklist](Security-Audit-Checklist)** - Comprehensive security checklist
 - **[Privacy and Data Protection](Privacy-and-Data-Protection)** - Privacy modes and data handling
 
-### Additional Resources
+### Future Development
 
-- **[Comparison and Positioning](Comparison-and-Positioning)** - PATAS vs traditional approaches
-- **[Roadmap](Roadmap)** - Development roadmap and future enhancements
+- **[Roadmap](Roadmap)** - Planned enhancements after successful pilot
 
 ---
 
 ## Repository
 
 - **GitHub**: [kiku-jw/PATAS](https://github.com/kiku-jw/PATAS)
+
