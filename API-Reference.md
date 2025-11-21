@@ -48,7 +48,7 @@ Check API status.
 
 **POST** `/api/v1/analyze`
 
-Основной endpoint для анализа batch сообщений. Возвращает pattern groups с SQL queries.
+Main endpoint for batch message analysis. Returns pattern groups with SQL queries.
 
 **Request:**
 ```json
@@ -66,9 +66,24 @@ Check API status.
   ],
   "run_mining": true,
   "run_evaluation": true,
-  "export_backend": "sql"
+  "export_backend": "sql",
+  "profile": "conservative",
+  "min_precision": 0.95,
+  "include_explanations": false,
+  "group_by_pattern": false
 }
 ```
+
+**New Parameters (v2.1):**
+- `profile` (optional): Filter rules by aggressiveness profile
+  - `conservative`: min_precision=0.95, max_coverage=0.05, max_ham_hits=5
+  - `balanced`: min_precision=0.90, max_coverage=0.10, max_ham_hits=10
+  - `aggressive`: min_precision=0.85, max_coverage=0.20, max_ham_hits=20
+- `min_precision` (optional): Explicit minimum precision threshold (0.0-1.0)
+  - Takes priority over `profile` if both are specified
+  - Default: 0.95 when `profile=conservative` is used
+- `include_explanations` (optional, default: false): Include human-readable rule explanations
+- `group_by_pattern` (optional, default: false): Group rules under their patterns
 
 **Response:**
 ```json
@@ -95,10 +110,20 @@ Check API status.
       "sql_expression": "SELECT id FROM messages WHERE text LIKE '%http://spam.com%'",
       "precision": 0.95,
       "coverage": 0.15,
-      "hits_total": 100
+      "hits_total": 100,
+      "explanation": "This rule detects messages matching the pattern: 'URL pattern: http://spam.com'. This rule was created because messages with this pattern were frequently marked as spam (precision: 95.0%).",
+      "risk_assessment": {
+        "risk_level": "low",
+        "risk_warnings": [],
+        "false_positive_scenarios": []
+      }
     }
   ],
   "export": "...",
+  "system_info": {
+    "how_it_works": "Rules are created based on spam frequency: patterns are detected when messages with similar content were frequently marked as spam (is_spam=true).",
+    "rule_creation": "Rules are generated from patterns that appear frequently in spam messages. Each rule is evaluated on historical data to measure precision, recall, and coverage."
+  },
   "meta": {
     "ingested_count": 10,
     "patterns_created": 3,
@@ -119,6 +144,10 @@ Check API status.
 - `run_mining` (optional, default: true): Run pattern mining
 - `run_evaluation` (optional, default: true): Evaluate rules
 - `export_backend` (optional): Export format ("sql" or "rol")
+- `profile` (optional, v2.1): Filter rules by aggressiveness profile
+- `min_precision` (optional, v2.1): Explicit minimum precision threshold
+- `include_explanations` (optional, v2.1, default: false): Include rule explanations
+- `group_by_pattern` (optional, v2.1, default: false): Group rules under patterns
 
 ---
 
@@ -126,7 +155,7 @@ Check API status.
 
 **POST** `/api/v1/messages/ingest`
 
-Ингестировать сообщения в систему.
+Ingest messages into the system.
 
 **Request:**
 ```json
@@ -154,7 +183,7 @@ Check API status.
 
 **POST** `/api/v1/patterns/mine`
 
-Запустить pattern mining на существующих сообщениях.
+Run pattern mining on existing messages.
 
 **Request:**
 ```json
@@ -178,7 +207,7 @@ Check API status.
 
 **GET** `/api/v1/patterns`
 
-Получить список всех паттернов.
+Get list of all patterns.
 
 **Query Parameters:**
 - `limit` (optional): Maximum number of patterns to return
@@ -204,25 +233,43 @@ Check API status.
 
 **GET** `/api/v1/rules`
 
-Получить список всех правил.
+Get list of all rules with optional filtering, explanations, and risk assessment.
 
 **Query Parameters:**
-- `status` (optional): Filter by rule status
-- `limit` (optional): Maximum number of rules to return
+- `status` (optional): Filter by rule status (candidate, shadow, active, deprecated)
+- `limit` (optional, default: 100): Maximum number of rules to return
+- `offset` (optional, default: 0): Pagination offset
+- `include_evaluation` (optional, default: false): Include evaluation metrics
+- `profile` (optional, v2.1): Filter by aggressiveness profile (conservative, balanced, aggressive)
+- `min_precision` (optional, v2.1): Explicit minimum precision threshold (0.0-1.0)
+- `include_explanations` (optional, v2.1, default: false): Include rule explanations
+- `sort_by` (optional, v2.1, default: "id"): Sort by field (id, precision, coverage, created_at)
+- `deduplicate` (optional, v2.1, default: false): Remove duplicate rules by SQL expression
 
 **Response:**
 ```json
-{
-  "rules": [
-    {
-      "id": 1,
-      "pattern_id": 1,
-      "status": "active",
-      "sql_expression": "...",
-      "created_at": "2025-01-01T00:00:00Z"
+[
+  {
+    "id": 1,
+    "pattern_id": 1,
+    "status": "active",
+    "sql_expression": "SELECT id FROM messages WHERE text LIKE '%spam%'",
+    "created_at": "2025-01-01T00:00:00Z",
+    "evaluation": {
+      "hits_total": 100,
+      "spam_hits": 95,
+      "ham_hits": 5,
+      "precision": 0.95,
+      "coverage": 0.15
+    },
+    "explanation": "This rule detects messages matching the pattern: 'Spam keyword pattern'. This rule was created because messages with this pattern were frequently marked as spam (precision: 95.0%).",
+    "risk_assessment": {
+      "risk_level": "low",
+      "risk_warnings": [],
+      "false_positive_scenarios": []
     }
-  ]
-}
+  }
+]
 ```
 
 ---
@@ -231,7 +278,7 @@ Check API status.
 
 **POST** `/api/v1/rules/eval-shadow`
 
-Оценить правила в shadow mode.
+Evaluate rules in shadow mode.
 
 **Request:**
 ```json
@@ -264,7 +311,7 @@ Check API status.
 
 **POST** `/api/v1/rules/promote`
 
-Продвинуть shadow rules в active.
+Promote shadow rules to active status based on evaluation metrics.
 
 **Response:**
 ```json
@@ -280,7 +327,7 @@ Check API status.
 
 **GET** `/api/v1/rules/export`
 
-Экспортировать active rules.
+Export active rules in specified format.
 
 **Query Parameters:**
 - `backend` (required): Export format ("sql" or "rol")
@@ -338,6 +385,12 @@ interface Rule {
   precision?: number;
   coverage?: number;
   hits_total?: number;
+  explanation?: string;  // v2.1: Human-readable explanation
+  risk_assessment?: {   // v2.1: Risk assessment
+    risk_level: "low" | "medium" | "high" | "unknown";
+    risk_warnings: string[];
+    false_positive_scenarios: string[];
+  };
 }
 ```
 
@@ -345,7 +398,7 @@ interface Rule {
 
 ## Error Handling
 
-Все ошибки возвращаются в формате:
+All errors are returned in the following format:
 
 ```json
 {
@@ -376,5 +429,19 @@ See [API Quickstart](API-Quickstart) for usage examples.
 
 ---
 
-**Last Updated**: 2025-11-18
+## API Enhancements v2.1
+
+New features added in v2.1:
+
+- **Rule Filtering**: Filter rules by precision threshold and aggressiveness profile
+- **Rule Explanations**: Optional human-readable explanations for rules
+- **Risk Assessment**: Automatic detection of false positive risks
+- **Rule Organization**: Grouping, sorting, and deduplication
+- **System Information**: Added system_info to responses
+
+See [API Enhancements v2.1](API-Enhancements-v2.1) for complete documentation.
+
+---
+
+**Last Updated**: 2025-01-20
 

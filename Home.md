@@ -30,6 +30,7 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 ### API Documentation
 - [API Reference](API-Reference) - Complete API endpoint documentation
 - [API Quickstart](API-Quickstart) - Quick start guide for API usage
+- [API Enhancements v2.1](API-Enhancements-v2.1) - New API features: filtering, explanations, risk assessment
 
 ### Safety and Privacy
 - [Privacy and Data Protection](Privacy-and-Data-Protection) - Privacy modes and data handling
