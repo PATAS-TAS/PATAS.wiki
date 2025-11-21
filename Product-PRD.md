@@ -723,3 +723,5 @@ PATAS is a pilot-ready MVP with production-grade core functionality:
 
 **Note:** This PRD is maintained as part of the codebase. If code changes, the PRD is updated as the last step to ensure consistency.
 
+**Note:** This PRD is maintained as part of the codebase. If code changes, the PRD is updated as the last step to ensure consistency.
+
