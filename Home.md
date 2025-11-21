@@ -22,8 +22,6 @@ PATAS Core technical documentation. This wiki contains technical documentation f
 ### Core Concepts
 - [Safety Profiles](Safety-Profiles) - Conservative, Balanced, and Aggressive profiles
 - [LLM Usage](LLM-Usage) - LLM integration and privacy guarantees
-- [PATAS LLM Roadmap](PATAS-LLM-Roadmap) - Long-term LLM strategy and potential in-house model
-- [PATAS LLM Preparation Notes](PATAS-LLM-Preparation-Notes) - Phase 0 implementation details
 
 ### Integration & Safety
 - [Engineering Notes](Engineering-Notes) - Technical overview for engineering teams
