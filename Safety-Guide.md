@@ -75,24 +75,29 @@ Keep **permanent or high-impact enforcement** (account bans, global blocks, long
 
 ---
 
-## Pattern Quality Tiers
+## Rule Safety Categories
 
-### SAFE_AUTO (AUTO_SAFE)
+PATAS classifies rules into three safety categories:
+
+### AUTO_SAFE (Ready for Automation)
 - **Precision**: ≥ 95% (from shadow evaluation)
 - **False Positive Rate**: ≤ 1% (precision ≥ 99%)
 - **Minimum hits**: ≥ 10 (sufficient sample size)
 - **Usage**: Can be auto-promoted to active rules for Conservative profile
 - **Criteria**: Must pass deterministic checks AND (high precision evaluation OR whitelist patterns with AND conditions)
+- **Description**: High confidence, low risk (<10%). Specific rules without false positives. Safe for automatic application.
 
-### REVIEW_ONLY
+### REQUIRES_REVIEW (Requires Human Verification)
 - **Precision**: 90-98% OR ham hit rate 1-5%
 - **Usage**: Requires manual review before promotion
 - **Use in**: Balanced profile (top patterns only)
+- **Description**: Good pattern, but may catch edge cases. Recommended for quarantine or manual review.
 
-### FEATURE_ONLY
-- **Precision**: < 90% OR ham hit rate > 5%
-- **Usage**: ML features only, never standalone rules
-- **Use in**: Aggressive profile (for research)
+### DANGEROUS (Insight Only - High Risk)
+- **Pattern characteristics**: Too broad (e.g., "Hello", "work", "time", stop words, very short patterns <3 chars)
+- **SQL status**: Automatically commented out to prevent accidental execution
+- **Usage**: Insight only - useful for understanding attack trends, NOT for enforcement
+- **Description**: Pattern is too broad and would cause many false positives. SQL is commented out. Useful for research and understanding spam evolution.
 
 ---
 
@@ -143,9 +148,10 @@ PATAS includes safety guardrails enforced in code:
 - **Conservative mode**: Only AUTO_SAFE patterns can trigger auto-ban
 - **Balanced mode**: Patterns produce scores/flags only, never auto-ban
 - **SQL safety**: Only SELECT queries, whitelisted columns, no match-everything rules
-- **Rule Safety Classifier**: Two-category system (AUTO_SAFE / REQUIRES_REVIEW)
-  - **AUTO_SAFE**: Precision ≥ 95%, FPR ≤ 1%, whitelist patterns with AND conditions
-  - **REQUIRES_REVIEW**: All other rules require manual review
+- **Rule Safety Classifier**: Three-category system (AUTO_SAFE / REQUIRES_REVIEW / DANGEROUS)
+  - **AUTO_SAFE**: Ready for Automation - Precision ≥ 95%, FPR ≤ 1%, whitelist patterns with AND conditions. Can be automatically applied.
+  - **REQUIRES_REVIEW**: Requires Human Verification - Good pattern, but may catch edge cases. Recommended for quarantine or manual review.
+  - **DANGEROUS**: Insight Only (High Risk) - Pattern too broad (e.g., "Hello", "work", "time"). SQL is commented out to prevent accidental execution. Useful for understanding attack trends.
 - **Auto-fix SQL errors**: Simple SQL errors automatically fixed in shadow evaluation
 - **Stop words filtering**: Common words blocked to prevent false positives
 
