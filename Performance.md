@@ -18,6 +18,19 @@ Real-world performance metrics and cost estimates for PATAS pattern mining.
 - Stage 2: Deep semantic analysis only for suspicious patterns (top 2-3% by default)
 - Cost savings: Only 2-3% of messages require expensive LLM/embedding analysis
 
+### Recent Optimizations (v2.1)
+
+**Performance Improvements:**
+- Reduced commit frequency: batch_size 10→25, commit intervals 5→10
+- Lazy ham message loading: fixed sample size (1000) instead of proportional
+- Parallel chunk processing: 2-3x speedup for large datasets
+- **Result**: Pattern Mining time reduced from 70.1% to ~60-65% of total time
+
+**Throughput:**
+- 615-2,224 messages/second (depending on dataset size)
+- Sub-linear scaling: 3.17x time increase for 10x data
+- Low memory usage: average peak 18.4 MB
+
 ### Shadow Evaluation
 
 | Rules to Evaluate | Sequential Time | Parallel (4 workers) | Parallel (8 workers) |

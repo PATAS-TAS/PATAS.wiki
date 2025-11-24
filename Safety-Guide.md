@@ -77,11 +77,12 @@ Keep **permanent or high-impact enforcement** (account bans, global blocks, long
 
 ## Pattern Quality Tiers
 
-### SAFE_AUTO
-- **Precision**: ≥ 98%
-- **Ham hit rate**: ≤ 1%
-- **Spam support**: ≥ 50 matches
+### SAFE_AUTO (AUTO_SAFE)
+- **Precision**: ≥ 95% (from shadow evaluation)
+- **False Positive Rate**: ≤ 1% (precision ≥ 99%)
+- **Minimum hits**: ≥ 10 (sufficient sample size)
 - **Usage**: Can be auto-promoted to active rules for Conservative profile
+- **Criteria**: Must pass deterministic checks AND (high precision evaluation OR whitelist patterns with AND conditions)
 
 ### REVIEW_ONLY
 - **Precision**: 90-98% OR ham hit rate 1-5%
@@ -139,11 +140,16 @@ This command:
 PATAS includes safety guardrails enforced in code:
 
 - **SafetyMode enum**: `CONSERVATIVE`, `BALANCED`, `OFF`
-- **Conservative mode**: Only SAFE_AUTO patterns can trigger auto-ban
+- **Conservative mode**: Only AUTO_SAFE patterns can trigger auto-ban
 - **Balanced mode**: Patterns produce scores/flags only, never auto-ban
 - **SQL safety**: Only SELECT queries, whitelisted columns, no match-everything rules
+- **Rule Safety Classifier**: Two-category system (AUTO_SAFE / REQUIRES_REVIEW)
+  - **AUTO_SAFE**: Precision ≥ 95%, FPR ≤ 1%, whitelist patterns with AND conditions
+  - **REQUIRES_REVIEW**: All other rules require manual review
+- **Auto-fix SQL errors**: Simple SQL errors automatically fixed in shadow evaluation
+- **Stop words filtering**: Common words blocked to prevent false positives
 
-See `app/v2_safety_mode.py` and `app/v2_sql_safety.py` for implementation details.
+See `app/v2_safety_mode.py`, `app/v2_sql_safety.py`, and `app/v2_rule_safety_classifier.py` for implementation details.
 
 ---
 
