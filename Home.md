@@ -88,7 +88,9 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 
 - **[Safety Guide](Safety-Guide)** - Safety profiles and enforcement model
 - **[Security](Security)** - Security considerations and best practices
+- **[Security Testing](Security-Testing)** - Security testing procedures and tools
 - **[Security Audit Checklist](Security-Audit-Checklist)** - Comprehensive security checklist
+- **[Secret Management](Secret-Management)** - Best practices for managing secrets
 - **[Privacy and Data Protection](Privacy-and-Data-Protection)** - Privacy modes and data handling
 
 ### Future Development

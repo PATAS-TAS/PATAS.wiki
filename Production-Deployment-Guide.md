@@ -30,37 +30,54 @@ This guide covers production deployment, configuration, monitoring, and maintena
 
 ### Option 1: Docker (Recommended)
 
-**Dockerfile:**
-```dockerfile
-FROM python:3.10-slim
-
-WORKDIR /app
-
-# Install dependencies
-COPY pyproject.toml poetry.lock ./
-RUN pip install poetry && \
-    poetry config virtualenvs.create false && \
-    poetry install --no-dev
-
-# Copy application
-COPY . .
-
-# Expose port
-EXPOSE 8000
-
-# Run application
-CMD ["uvicorn", "app.api.run:app", "--host", "0.0.0.0", "--port", "8000"]
-```
+PATAS includes a production-ready Dockerfile with:
+- Multi-stage build for smaller image size
+- Non-root user for security
+- Health checks for orchestration
+- Proper signal handling
 
 **Build and run:**
 ```bash
+# Build production image
 docker build -t patas:latest .
+
+# Run with production settings
 docker run -d \
   -p 8000:8000 \
-  -e DATABASE_URL=postgresql://user:pass@host:5432/patas \
-  -e OPENAI_API_KEY=your-key \
+  -e ENVIRONMENT=production \
+  -e DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/patas \
+  -e API_KEYS=your-key:namespace \
+  -e LLM_API_KEY=your-llm-key \
   patas:latest
 ```
+
+### Option 1b: Docker Compose (Full Stack)
+
+Use `docker-compose.prod.yml` for a complete production stack:
+
+```bash
+# Create .env file with secrets
+cat > .env << EOF
+POSTGRES_PASSWORD=secure-password
+API_KEYS=your-key:namespace
+LLM_API_KEY=sk-your-key
+GRAFANA_PASSWORD=admin
+EOF
+
+# Start all services
+docker-compose -f docker-compose.prod.yml up -d
+
+# Check status
+docker-compose -f docker-compose.prod.yml ps
+```
+
+**Included services:**
+- PostgreSQL 15 with health checks
+- Redis for distributed caching/rate limiting
+- PATAS API with production configuration
+- Prometheus for metrics
+- Grafana for dashboards
+- Alertmanager for alerting
 
 ### Option 2: Direct Installation
 
@@ -108,9 +125,21 @@ curl -X POST http://localhost:8000/api/v1/init-db
 
 **Migrations:**
 ```bash
-# Run migrations
-poetry run python scripts/migrate_add_evaluation_metrics.py
+# Check migration status
+poetry run python scripts/run_migrations.py --status
+
+# Run all pending migrations
+poetry run python scripts/run_migrations.py
+
+# Rollback specific migration (if needed)
+poetry run python scripts/run_migrations.py --rollback 001
 ```
+
+The migration runner:
+- Automatically detects pending migrations
+- Tracks applied migrations in `schema_migrations` table
+- Supports rollback with `--rollback` flag
+- Shows detailed status with `--status` flag
 
 ### Security Configuration
 
@@ -212,23 +241,43 @@ strategy:
 
 ### Backups
 
-**PostgreSQL backup:**
+**Using backup script:**
 ```bash
-# Daily backup
-pg_dump -h host -U user -d patas > backup_$(date +%Y%m%d).sql
+# Run backup
+./scripts/backup_database.sh
 
-# Automated backup script
-#!/bin/bash
-BACKUP_DIR="/backups/patas"
-DATE=$(date +%Y%m%d)
-pg_dump -h host -U user -d patas | gzip > "$BACKUP_DIR/patas_$DATE.sql.gz"
-# Keep last 30 days
-find "$BACKUP_DIR" -name "patas_*.sql.gz" -mtime +30 -delete
+# Verify latest backup
+./scripts/backup_database.sh --verify
+
+# Restore from backup
+./scripts/backup_database.sh --restore /backups/patas/patas_20240101.sql.gz
 ```
 
-**Backup schedule:**
+**Backup script features:**
+- Automatic compression (gzip)
+- Checksum verification (SHA-256)
+- Configurable retention (default: 30 days)
+- Optional S3 upload for off-site storage
+- Detailed logging
+
+**Environment variables:**
+```bash
+export DATABASE_URL="postgresql+asyncpg://user:pass@host:5432/patas"
+export BACKUP_DIR="/backups/patas"
+export RETENTION_DAYS=30
+export S3_BUCKET="my-backup-bucket"  # Optional
+```
+
+**Backup schedule (cron):**
+```bash
+# Daily backup at 2 AM
+0 2 * * * /path/to/scripts/backup_database.sh >> /var/log/patas-backup.log 2>&1
+```
+
+**Backup recommendations:**
 - Daily full backups
-- Keep last 30 days
+- Keep last 30 days locally
+- Upload to off-site storage (S3, GCS)
 - Test restore procedure monthly
 
 ### Archiving
@@ -410,6 +459,8 @@ logging:
 - Use read-only database users for monitoring
 - Rotate API keys regularly
 - Use secrets management (Vault, AWS Secrets Manager, etc.)
+
+**See [Secret Management](Secret-Management) for detailed best practices.**
 
 ---
 

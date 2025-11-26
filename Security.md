@@ -42,19 +42,28 @@ If you discover a security vulnerability, report it directly through established
 - **Dependencies**: Regular security updates
 - **Secrets**: Environment variables, never in code
 
-## Known Limitations
+## Production Features (v2.0+)
 
-### Current Security Posture
-- **No DDoS Protection**: Relying on Fly.io/Render infrastructure
+### Security Hardening
+- **CORS Configuration**: Environment-based origins (deny-all default in production)
+- **API Key Validation**: Fail-fast on missing keys in production
+- **Safe Error Messages**: Hide internal details in production
+- **Database SSL**: Auto-enforce `sslmode=require` for PostgreSQL
+- **Redis Rate Limiting**: Distributed rate limiting for multi-instance
+- **Request Size Limits**: Prevent DoS via large requests
+- **IP Whitelisting**: Optional IP-based access control
+
+### Known Limitations
+
+- **No DDoS Protection**: Relying on infrastructure-level protection
 - **No WAF Cloud**: Basic application-level WAF only
-- **No IP Whitelisting**: Coming in v1.1
-- **No Audit Logs**: Planned for v1.2
+- **No Advanced Threat Detection**: Planned for v3.0
 
-### Planned Improvements
-- **IP Whitelisting**: v1.1
-- **Audit Logging**: v1.2
-- **Advanced WAF**: v1.3
-- **DDoS Protection**: v2.0
+### Available Security Features
+- ✅ **IP Whitelisting**: Available in v2.0
+- ✅ **Audit Logging**: Available in v1.2+
+- ✅ **PII Redaction**: Available in STRICT mode
+- ✅ **JSON Structured Logging**: Available in production
 
 ## Security Best Practices
 
