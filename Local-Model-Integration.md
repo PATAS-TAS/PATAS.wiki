@@ -190,6 +190,6 @@ Tests cover:
 ## See Also
 
 - [Configuration Reference](Configuration)
-- [Model Providers & Local Mode](https://github.com/kiku-jw/PATAS#model-providers--local-mode)
-- [Configuration Examples](https://github.com/kiku-jw/PATAS/blob/main/docs/CONFIG_EXAMPLES.md)
+- [Model Providers & Local Mode](https://github.com/KikuAI-Lab/PATAS#model-providers--local-mode)
+- [Configuration Examples](https://github.com/KikuAI-Lab/PATAS/blob/main/docs/CONFIG_EXAMPLES.md)
 

@@ -49,7 +49,7 @@ Complete guide for deploying PATAS Core in production environments.
 
 ```bash
 # Clone repository
-git clone https://github.com/kiku-jw/PATAS.git
+git clone https://github.com/KikuAI-Lab/PATAS.git
 cd PATAS
 
 # Install dependencies
@@ -63,7 +63,7 @@ poetry shell
 
 ```bash
 # Clone repository
-git clone https://github.com/kiku-jw/PATAS.git
+git clone https://github.com/KikuAI-Lab/PATAS.git
 cd PATAS
 
 # Install dependencies

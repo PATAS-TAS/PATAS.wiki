@@ -163,7 +163,7 @@ If checkpoint updates are impacting performance:
 
 ## Related Documentation
 
-- [Pattern Mining Guide](https://github.com/kiku-jw/PATAS/wiki/Pattern-Mining) - Pattern mining overview
-- [Production Deployment Guide](https://github.com/kiku-jw/PATAS/wiki/Production-Deployment-Guide) - Production best practices
-- [Performance Guide](https://github.com/kiku-jw/PATAS/wiki/Performance-Guide) - Performance optimization
+- [Pattern Mining Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Pattern-Mining) - Pattern mining overview
+- [Production Deployment Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Production-Deployment-Guide) - Production best practices
+- [Performance Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Performance-Guide) - Performance optimization
 

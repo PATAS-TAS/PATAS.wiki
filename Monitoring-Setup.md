@@ -115,6 +115,6 @@ docker exec patas-grafana curl -s http://prometheus:9090/api/v1/status/config
 
 ## Documentation
 
-- [Monitoring Guide](https://github.com/kiku-jw/PATAS/wiki/Monitoring) - Complete monitoring documentation
-- [Alerting Guide](https://github.com/kiku-jw/PATAS/wiki/Alerting) - Alert rules and configuration
+- [Monitoring Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Monitoring) - Complete monitoring documentation
+- [Alerting Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Alerting) - Alert rules and configuration
 

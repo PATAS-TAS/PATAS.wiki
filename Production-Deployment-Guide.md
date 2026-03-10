@@ -97,7 +97,7 @@ uvicorn app.api.run:app --host 0.0.0.0 --port 8000
 
 ### Option 3: Kubernetes
 
-**See [Scaling Guide](https://github.com/kiku-jw/PATAS/wiki/Scaling-Guide) for Kubernetes deployment examples.**
+**See [Scaling Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Scaling-Guide) for Kubernetes deployment examples.**
 
 ---
 
@@ -499,7 +499,7 @@ embedding_cache:
   ttl_seconds: 86400
 ```
 
-**See [Performance Guide](https://github.com/kiku-jw/PATAS/wiki/Performance-Guide) for detailed tuning.**
+**See [Performance Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Performance-Guide) for detailed tuning.**
 
 ---
 
@@ -534,10 +534,10 @@ psql -h host -U user -d patas < backup.sql
 
 ## Additional Resources
 
-- **[Scaling Guide](https://github.com/kiku-jw/PATAS/wiki/Scaling-Guide)** - Horizontal scaling
-- **[Performance Guide](https://github.com/kiku-jw/PATAS/wiki/Performance-Guide)** - Performance optimization
-- **[Monitoring Guide](https://github.com/kiku-jw/PATAS/wiki/Monitoring)** - Monitoring setup
-- **[FAQ](https://github.com/kiku-jw/PATAS/wiki/FAQ)** - Frequently asked questions
+- **[Scaling Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Scaling-Guide)** - Horizontal scaling
+- **[Performance Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Performance-Guide)** - Performance optimization
+- **[Monitoring Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Monitoring)** - Monitoring setup
+- **[FAQ](https://github.com/KikuAI-Lab/PATAS/wiki/FAQ)** - Frequently asked questions
 
-For deployment questions or issues, please open an issue on [GitHub](https://github.com/kiku-jw/PATAS/issues).
+For deployment questions or issues, please open an issue on [GitHub](https://github.com/KikuAI-Lab/PATAS/issues).
 

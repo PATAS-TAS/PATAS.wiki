@@ -457,9 +457,9 @@ async def promote_rule_safely(db, rule_id):
 
 ## Additional Resources
 
-- **[Performance Guide](https://github.com/kiku-jw/PATAS/wiki/Performance-Guide)** - Performance benchmarks
-- **[Deployment Guide](https://github.com/kiku-jw/PATAS/wiki/Deployment)** - Production deployment
-- **[Monitoring Guide](https://github.com/kiku-jw/PATAS/wiki/Monitoring)** - Monitoring and alerting
+- **[Performance Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Performance-Guide)** - Performance benchmarks
+- **[Deployment Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Deployment)** - Production deployment
+- **[Monitoring Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Monitoring)** - Monitoring and alerting
 
-For scaling questions or issues, please open an issue on [GitHub](https://github.com/kiku-jw/PATAS/issues).
+For scaling questions or issues, please open an issue on [GitHub](https://github.com/KikuAI-Lab/PATAS/issues).
 

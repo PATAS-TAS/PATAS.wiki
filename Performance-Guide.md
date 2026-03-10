@@ -291,7 +291,7 @@ scrape_configs:
 ```
 
 **Grafana dashboards:**
-- See [Monitoring Guide](https://github.com/kiku-jw/PATAS/wiki/Monitoring) for ready-made dashboards
+- See [Monitoring Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Monitoring) for ready-made dashboards
 - Custom dashboards can be created from Prometheus metrics
 
 **Alerting:**
@@ -411,10 +411,10 @@ python -m cProfile -o profile.stats scripts/stress_test_production.py
 
 ## Additional Resources
 
-- **[Scaling Guide](https://github.com/kiku-jw/PATAS/wiki/Scaling-Guide)** - Horizontal scaling strategies
-- **[Deployment Guide](https://github.com/kiku-jw/PATAS/wiki/Deployment)** - Production deployment
-- **[Monitoring Guide](https://github.com/kiku-jw/PATAS/wiki/Monitoring)** - Monitoring and alerting
-- **[Configuration Guide](https://github.com/kiku-jw/PATAS/wiki/Configuration)** - Configuration options
+- **[Scaling Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Scaling-Guide)** - Horizontal scaling strategies
+- **[Deployment Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Deployment)** - Production deployment
+- **[Monitoring Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Monitoring)** - Monitoring and alerting
+- **[Configuration Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Configuration)** - Configuration options
 
-For performance questions or issues, please open an issue on [GitHub](https://github.com/kiku-jw/PATAS/issues).
+For performance questions or issues, please open an issue on [GitHub](https://github.com/KikuAI-Lab/PATAS/issues).
 

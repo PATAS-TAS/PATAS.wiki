@@ -90,5 +90,5 @@ Roadmap items are prioritized based on:
 2. Production requirements from large-scale deployments
 3. Community contributions
 
-To request features or contribute, see [GitHub Issues](https://github.com/kiku-jw/PATAS/issues).
+To request features or contribute, see [GitHub Issues](https://github.com/KikuAI-Lab/PATAS/issues).
 

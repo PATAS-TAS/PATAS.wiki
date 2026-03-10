@@ -350,9 +350,9 @@ done
 
 ## Additional Resources
 
-- **[Configuration Guide](https://github.com/kiku-jw/PATAS/wiki/Configuration)** - Configuration options
-- **[Performance Guide](https://github.com/kiku-jw/PATAS/wiki/Performance-Guide)** - Performance optimization
-- **[FAQ](https://github.com/kiku-jw/PATAS/wiki/FAQ)** - Frequently asked questions
+- **[Configuration Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Configuration)** - Configuration options
+- **[Performance Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Performance-Guide)** - Performance optimization
+- **[FAQ](https://github.com/KikuAI-Lab/PATAS/wiki/FAQ)** - Frequently asked questions
 
-For calibration questions or issues, please open an issue on [GitHub](https://github.com/kiku-jw/PATAS/issues).
+For calibration questions or issues, please open an issue on [GitHub](https://github.com/KikuAI-Lab/PATAS/issues).
 

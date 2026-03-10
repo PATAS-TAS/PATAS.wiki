@@ -61,6 +61,10 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 - **[Engineering Notes](Engineering-Notes)** - Technical overview for engineering teams
 - **[Code Overview](Code-Overview)** - Code structure and navigation guide
 
+### Legacy Public Docs
+
+- **[Legacy Public Wiki Import](Legacy-Public-Wiki)** - Imported reference pages preserved from the archived `PATAS-public` wiki
+
 ### Configuration & Deployment
 
 - **[Configuration](Configuration)** - Configuration reference and environment variables
@@ -101,5 +105,4 @@ PATAS is an autonomous pattern discovery and rule management system for anti-spa
 
 ## Repository
 
-- **GitHub**: [kiku-jw/PATAS](https://github.com/kiku-jw/PATAS)
-
+- **GitHub**: [KikuAI-Lab/PATAS](https://github.com/KikuAI-Lab/PATAS)

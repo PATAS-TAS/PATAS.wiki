@@ -119,7 +119,7 @@ If locks expire during long operations:
 
 ## Related Documentation
 
-- [Scaling Guide](https://github.com/kiku-jw/PATAS/wiki/Scaling-Guide) - Horizontal scaling strategies
-- [Production Deployment Guide](https://github.com/kiku-jw/PATAS/wiki/Production-Deployment-Guide) - Production deployment best practices
-- [Configuration](https://github.com/kiku-jw/PATAS/wiki/Configuration) - Complete configuration reference
+- [Scaling Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Scaling-Guide) - Horizontal scaling strategies
+- [Production Deployment Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Production-Deployment-Guide) - Production deployment best practices
+- [Configuration](https://github.com/KikuAI-Lab/PATAS/wiki/Configuration) - Complete configuration reference
 

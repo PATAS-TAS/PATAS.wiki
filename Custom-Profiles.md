@@ -198,7 +198,7 @@ If startup fails with threshold errors:
 
 ## Related Documentation
 
-- [Safety Profiles](https://github.com/kiku-jw/PATAS/wiki/Safety-Profiles) - Detailed profile descriptions
-- [Threshold Calibration Guide](https://github.com/kiku-jw/PATAS/wiki/Threshold-Calibration-Guide) - How to calibrate thresholds
-- [Configuration](https://github.com/kiku-jw/PATAS/wiki/Configuration) - Complete configuration reference
+- [Safety Profiles](https://github.com/KikuAI-Lab/PATAS/wiki/Safety-Profiles) - Detailed profile descriptions
+- [Threshold Calibration Guide](https://github.com/KikuAI-Lab/PATAS/wiki/Threshold-Calibration-Guide) - How to calibrate thresholds
+- [Configuration](https://github.com/KikuAI-Lab/PATAS/wiki/Configuration) - Complete configuration reference
 
