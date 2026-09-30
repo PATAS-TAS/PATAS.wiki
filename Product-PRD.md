@@ -713,7 +713,7 @@ PATAS is a pilot-ready MVP with production-grade core functionality:
 
 - [GitHub Repository](https://github.com/KikuAI-Lab/PATAS)
 - [Wiki Documentation](https://github.com/KikuAI-Lab/PATAS/wiki)
-- [Live Demo](https://patas.app/demo)
+- [Live Demo](https://kikuai.dev/patas/demo/)
 - [API Reference](https://github.com/KikuAI-Lab/PATAS/wiki/API-Reference)
 
 ---
